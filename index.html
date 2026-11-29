@@ -8,97 +8,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#eef0f7; --surface:#ffffff; --text:#171c3a; --muted:#4f5476;
-  --gold:#8a6420; --gold-soft:#b78d3f; --line:rgba(23,28,58,.16); --ink:#171c3a;
-  --glow:rgba(183,141,63,.18);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b0f24; --surface:#141a38; --text:#ece6d6; --muted:#a6a8c2;
-    --gold:#d9b66d; --gold-soft:#c19a4e; --line:rgba(236,230,214,.18); --ink:#0b0f24;
-    --glow:rgba(217,182,109,.16); color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0b0f24; --surface:#141a38; --text:#ece6d6; --muted:#a6a8c2;
-  --gold:#d9b66d; --gold-soft:#c19a4e; --line:rgba(236,230,214,.18); --ink:#0b0f24;
-  --glow:rgba(217,182,109,.16); color-scheme:dark;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef0f7;--surface:#fff;--text:#171c3a;--muted:#4f5476;--gold:#8a6420;--gold-soft:#b78d3f;--line:rgba(23,28,58,.16);--glow:rgba(183,141,63,.18);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f24;--surface:#141a38;--text:#ece6d6;--muted:#a6a8c2;--gold:#d9b66d;--gold-soft:#c19a4e;--line:rgba(236,230,214,.18);--glow:rgba(217,182,109,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0f24;--surface:#141a38;--text:#ece6d6;--muted:#a6a8c2;--gold:#d9b66d;--gold-soft:#c19a4e;--line:rgba(236,230,214,.18);--glow:rgba(217,182,109,.16);color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:"Cairo","Segoe UI",Tahoma,sans-serif;font-size:1.05rem;line-height:2;
-  background-image:radial-gradient(ellipse 70% 40% at 50% 0%,var(--glow),transparent 70%);
-  background-repeat:no-repeat;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;font-size:1.05rem;line-height:2;background-image:radial-gradient(ellipse 70% 40% at 50% 0%,var(--glow),transparent 70%);background-repeat:no-repeat}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.4rem}
-h1,h2,.serif{font-family:"Amiri","Traditional Arabic",serif}
-
-/* hero */
+h1,h2{font-family:"Amiri","Traditional Arabic",serif}
 .hero{text-align:center;padding:4.5rem 0 3rem}
-.dial{width:min(15rem,62vw);height:auto;margin:0 auto 1.5rem;display:block}
+.dial{width:min(15rem,62vw);height:auto;margin:0 auto .8rem;display:block}
 .dial .ring{fill:none;stroke:var(--gold);stroke-width:1.5}
 .dial .tick{stroke:var(--gold-soft);stroke-width:1.5;opacity:.7}
 .dial .hand{stroke:var(--gold);stroke-width:3;stroke-linecap:round}
 .dial .sec{stroke:var(--text);stroke-width:1.4;stroke-linecap:round}
 .dial .num{fill:var(--text);font-family:"Cairo",sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
 .clockrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.5rem 2.5rem;margin-bottom:1.5rem}
-.clockbox{text-align:center}
-.clockbox .dial{margin-bottom:.8rem}
-.clockbox .digital{margin:0}
-.datebox{text-align:center;min-width:9rem}
+.clockbox,.datebox,.counterbox{text-align:center}
+.datebox{min-width:9rem}
 .datebox .wd{font-family:"Amiri",serif;font-size:1.9rem;color:var(--gold);line-height:1.4;display:block}
 .datebox .dm{font-family:"Amiri",serif;font-size:1.4rem;line-height:1.7;display:block}
 .datebox .trav{display:block;color:var(--muted);font-size:.95rem;line-height:1.8;margin:.6rem auto 0;max-width:12rem}
-.counterbox{text-align:center;min-width:11rem}
-.counterbox .cv{display:block;direction:ltr;font-family:"Cairo",sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(1.5rem,5.5vw,2rem);font-weight:600;color:var(--gold);line-height:1.6}
+.counterbox{min-width:11rem}
+.counterbox .cv{display:block;direction:ltr;font-variant-numeric:tabular-nums;font-size:clamp(1.5rem,5.5vw,2rem);font-weight:600;color:var(--gold);line-height:1.6}
 .counterbox .cl,.counterbox .cu{display:block;color:var(--muted);font-size:.95rem;line-height:1.7}
-.digital{direction:ltr;font-family:"Cairo",sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,7vw,2.6rem);font-weight:600;letter-spacing:.06em;color:var(--gold);line-height:1.3;margin:0 0 1.4rem}
+.digital{direction:ltr;font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,7vw,2.6rem);font-weight:600;letter-spacing:.06em;color:var(--gold);line-height:1.3;margin:0}
 h1{font-size:clamp(2.3rem,8vw,3.8rem);line-height:1.35;margin:0;font-weight:700}
 .date{font-family:"Amiri",serif;color:var(--gold);font-size:1.5rem;margin:.4rem 0 0}
 .by{margin:1.2rem 0 0;color:var(--muted)}
 .by b{color:var(--text);font-weight:600}
-
 section{padding:2.6rem 0;border-top:1px solid var(--line)}
 h2{font-size:1.9rem;margin:0 0 1rem;line-height:1.5;color:var(--gold)}
 p{margin:0 0 1.1rem}
-
-/* formula */
-.formula{
-  margin:1.6rem 0;padding:1.5rem 1.2rem;text-align:center;
-  border:1px solid var(--gold-soft);border-radius:.4rem 1.6rem .4rem 1.6rem;
-  background:var(--surface);font-family:"Amiri",serif;font-size:1.35rem;line-height:1.9;
-}
+.formula{margin:1.6rem 0;padding:1.5rem 1.2rem;text-align:center;border:1px solid var(--gold-soft);border-radius:.4rem 1.6rem .4rem 1.6rem;background:var(--surface);font-family:"Amiri",serif;font-size:1.35rem;line-height:1.9}
 .formula .eq{display:block;color:var(--gold);margin-top:.3rem}
-
-/* calculator */
 .calc{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.4rem}
 .calc label{display:block;font-weight:600;margin-bottom:.4rem}
-.calc input{
-  width:100%;font:inherit;padding:.6rem .9rem;border-radius:.6rem;
-  border:1px solid var(--line);background:var(--bg);color:var(--text);
-}
+.calc input{width:100%;font:inherit;padding:.6rem .9rem;border-radius:.6rem;border:1px solid var(--line);background:var(--bg);color:var(--text)}
 .calc input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .out{margin-top:1.2rem;text-align:center}
 .out .big{font-family:"Amiri",serif;font-size:clamp(2rem,9vw,3.2rem);color:var(--gold);line-height:1.3;display:block}
 .out small{color:var(--muted);display:block;line-height:1.8}
-
-/* quotes */
-blockquote{
-  margin:1.6rem 0;padding:.2rem 1.2rem .2rem 0;border-right:3px solid var(--gold);
-  font-family:"Amiri",serif;font-size:1.3rem;line-height:2;
-}
+blockquote{margin:1.6rem 0;padding:.2rem 0;padding-inline-start:1.2rem;border-inline-start:3px solid var(--gold);font-family:"Amiri",serif;font-size:1.3rem;line-height:2}
 .example{background:var(--surface);border-radius:.8rem;padding:1.2rem 1.4rem;margin:1.4rem 0;border:1px solid var(--line)}
 .example p{margin:0 0 .3rem}
 .example .res{color:var(--gold);font-family:"Amiri",serif;font-size:1.35rem}
-
-/* author */
 .author{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.6rem;text-align:center}
 .author h2{margin-bottom:.2rem}
 .author .en{color:var(--muted);margin:0 0 1rem;direction:ltr}
@@ -112,11 +66,17 @@ blockquote{
 .links a:hover .t,.links a:focus-visible .t{color:var(--gold)}
 .links .u{display:block;direction:ltr;text-align:right;color:var(--muted);font-size:.85rem;line-height:1.7;overflow-wrap:anywhere}
 footer{text-align:center;padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:safe center;gap:.4rem;overflow-x:auto;padding:.6rem 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:.35rem .95rem;border-radius:2rem;border:1px solid transparent;color:var(--text);text-decoration:none;font-size:.95rem;line-height:1.7}
+.nav a:hover,.nav a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 </style>
 </head>
 <body>
 <main class="wrap">
 
+<nav class="nav" aria-label="الأقسام"><a href="#short">الملخص</a><a href="#calc">محول الزمن</a><a href="#long">النظرية</a><a href="#effects">النتائج</a><a href="#links">روابط الباحث</a><a href="#author">الباحث</a></nav>
 <header class="hero">
   <div class="clockrow">
   <div class="datebox"><span class="wd" id="dwd"></span><span class="dm" id="ddm"></span><span class="trav" id="dtr"></span></div>
@@ -144,7 +104,7 @@ footer{text-align:center;padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
   <h2>النسخة المختصرة</h2>
   <p>بناءً على نظرية استدارة الزمان 10 ماي 2010 للباحث محمد بوحميدة، بدأ الكون منذ 10 ماي 2010 يعود إلى الماضي بمعدل 1000 سنة عن كل يوم ميلادي. فنحن اليوم لسنا في المستقبل، بل في نقطة عميقة داخل الماضي.</p>
   <div class="formula">
-    عدد الأيام من 10 ماي 2010 إلى التاريخ المطلوب × 1000
+    <span>عدد الأيام من 10 ماي 2010 إلى التاريخ المطلوب × 1000</span>
     <span class="eq">= عدد السنوات في الماضي</span>
   </div>
 </section>
@@ -181,14 +141,12 @@ footer{text-align:center;padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
   <p>بناءً على نظرية استدارة الزمان 10 ماي 2010 للباحث محمد بوحميدة، فإن الكون قد دخل منذ يوم 10 ماي 2010 في مرحلة جديدة، مرحلة الاستدارة والعودة إلى الماضي، بعد أن كان يسير إلى الأمام.</p>
   <blockquote>كل يوم ميلادي يمر، يقابله 1000 سنة من العودة إلى الماضي.</blockquote>
   <p>وتقوم النظرية على فرضية مركزية بسيطة في صياغتها، عميقة في نتائجها. وهذا يعني أن الفارق الزمني بين الحاضر والماضي لا يُقاس بالأيام فقط، بل يُقاس بآلاف السنين التي نعود بها كل يوم.</p>
-
   <div class="example">
     <p><b>مثال ليوم 28 نوفمبر 2026</b></p>
     <p>الفارق = 6,046 أيام</p>
     <p class="res">6,046 × 1000 = 6,046,000 سنة في الماضي</p>
     <p>وهذا معناه: في يوم 28 نوفمبر 2026 نحن موجودون عند النقطة 6.046 مليون سنة في الماضي.</p>
   </div>
-
   <p>إن تقويم محمد بوحميدة هو محاولة لفهم هذا المسار الجديد للزمان، وربط التاريخ الميلادي الذي نعيشه اليوم، بالتاريخ الحقيقي الذي وصلنا إليه في الماضي السحيق.</p>
   <p>إنه ليس مجرد حاسبة للأيام والسنين، بل دعوة للتأمل في حقيقة الزمن، واتجاهه، ومكاننا فيه.</p>
 </section>
@@ -233,87 +191,66 @@ footer{text-align:center;padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
 
 <script>
 (function(){
-  var g=document.getElementById('ticks'),s='';
-  for(var i=0;i<60;i++){
-    var long=i%5===0,a=i*6*Math.PI/180,r1=long?70:76,r2=82;
-    s+='<line class="tick" x1="'+(100+r1*Math.sin(a)).toFixed(2)+'" y1="'+(100-r1*Math.cos(a)).toFixed(2)+'" x2="'+(100+r2*Math.sin(a)).toFixed(2)+'" y2="'+(100-r2*Math.cos(a)).toFixed(2)+'"/>';
-  }
-  g.innerHTML=s;
-  var ng=document.getElementById('nums'),ns='';
-  for(var k=1;k<=12;k++){var b=k*30*Math.PI/180;ns+='<text class="num" x="'+(100+60*Math.sin(b)).toFixed(2)+'" y="'+(100-60*Math.cos(b)).toFixed(2)+'">'+k+'</text>';}
-  ng.innerHTML=ns;
+var MON=['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+    DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
+    nf=new Intl.NumberFormat('en-US'),start=Date.UTC(2010,4,10);
+function two(x){return String(x).padStart(2,'0');}
+function fmtDate(d,utc){
+  var w=utc?d.getUTCDay():d.getDay(),dd=utc?d.getUTCDate():d.getDate(),mm=utc?d.getUTCMonth():d.getMonth(),yy=utc?d.getUTCFullYear():d.getFullYear();
+  return{wd:DAY[w],dm:dd+' '+MON[mm]+' '+yy};
+}
+var s='';
+for(var i=0;i<60;i++){var a=i*6*Math.PI/180,r1=i%5===0?70:76;s+='<line class="tick" x1="'+(100+r1*Math.sin(a)).toFixed(2)+'" y1="'+(100-r1*Math.cos(a)).toFixed(2)+'" x2="'+(100+82*Math.sin(a)).toFixed(2)+'" y2="'+(100-82*Math.cos(a)).toFixed(2)+'"/>';}
+document.getElementById('ticks').innerHTML=s;
+var ns='';
+for(var k=1;k<=12;k++){var b=k*30*Math.PI/180;ns+='<text class="num" x="'+(100+60*Math.sin(b)).toFixed(2)+'" y="'+(100-60*Math.cos(b)).toFixed(2)+'">'+k+'</text>';}
+document.getElementById('nums').innerHTML=ns;
 
-  var input=document.getElementById('d'),
-      days=document.getElementById('days'),
-      years=document.getElementById('years'),
-      note=document.getElementById('note'),
-      nf=new Intl.NumberFormat('en-US'),
-      start=Date.UTC(2010,4,10);
-  var now=new Date();
-  input.value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-  function update(){
-    var p=input.value.split('-');
-    if(p.length!==3){days.textContent='';years.textContent='';note.textContent='أدخل تاريخًا صحيحًا';return;}
-    var n=Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-start)/86400000);
-    if(n<0){days.textContent='';years.textContent='';note.textContent='اختر تاريخًا من 10 ماي 2010 فصاعدًا';return;}
-    days.textContent='عدد الأيام: '+nf.format(n);
-    years.textContent=nf.format(n*1000)+' سنة';
-    note.textContent='في الماضي، أي '+(n/1000).toFixed(3)+' مليون سنة';
-  }
-  input.addEventListener('input',update);
-  update();
+var input=document.getElementById('d'),days=document.getElementById('days'),years=document.getElementById('years'),note=document.getElementById('note'),now=new Date();
+input.value=now.getFullYear()+'-'+two(now.getMonth()+1)+'-'+two(now.getDate());
+function update(){
+  var p=input.value.split('-');
+  if(p.length!==3){days.textContent='';years.textContent='';note.textContent='قيمة غير صحيحة';return;}
+  var n=Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-start)/86400000);
+  if(n<0){days.textContent='';years.textContent='';note.textContent='قيمة غير صحيحة';return;}
+  days.textContent='عدد الأيام: '+nf.format(n);
+  years.textContent=nf.format(n*1000)+' سنة';
+  note.textContent='في الماضي، أي '+(n/1000).toFixed(3)+' مليون سنة';
+}
+input.addEventListener('input',update);update();
 
-  /* converter: million years -> Gregorian date */
-  var mi=document.getElementById('m'),cd=document.getElementById('cdays'),
-      cdt=document.getElementById('cdate'),cn=document.getElementById('cnote');
-  var MON=['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
-      DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-  function fmtDate(d,utc){
-    var w=utc?d.getUTCDay():d.getDay(),dd=utc?d.getUTCDate():d.getDate(),
-        mm=utc?d.getUTCMonth():d.getMonth(),yy=utc?d.getUTCFullYear():d.getFullYear();
-    return {wd:DAY[w],dm:dd+' '+MON[mm]+' '+yy};
-  }
-  function convert(){
-    var raw=mi.value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[,،٫]/g,'.').replace(/[^0-9.]/g,'');
-    var pi=raw.indexOf('.');
-    if(pi>-1){raw=raw.slice(0,pi+1)+raw.slice(pi+1).replace(/\./g,'').slice(0,3);}
-    if(raw!==mi.value)mi.value=raw;
-    var v=parseFloat(raw);
-    if(isNaN(v)||v<0||v>90000){cd.textContent='';cdt.textContent='';cn.textContent='أدخل رقمًا بين 0 و 90000 مليون سنة';return;}
-    var n=Math.round(v*1000),d=new Date(start+n*86400000);
-    cd.textContent='عدد الأيام منذ 10 ماي 2010: '+nf.format(n);
-    var f=fmtDate(d,true);cdt.textContent=f.wd+' '+f.dm;
-    cn.textContent='التاريخ الميلادي المقابل لـ '+v+' مليون سنة في الماضي';
-  }
-  mi.addEventListener('input',convert);
-  convert();
+var mi=document.getElementById('m'),cd=document.getElementById('cdays'),cdt=document.getElementById('cdate'),cn=document.getElementById('cnote');
+function convert(){
+  var raw=mi.value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[,،٫]/g,'.').replace(/[^0-9.]/g,'');
+  var pi=raw.indexOf('.');
+  if(pi>-1)raw=raw.slice(0,pi+1)+raw.slice(pi+1).replace(/\./g,'').slice(0,3);
+  if(raw!==mi.value)mi.value=raw;
+  var v=parseFloat(raw);
+  if(isNaN(v)||v<0||v>90000){cd.textContent='';cdt.textContent='';cn.textContent='قيمة غير صحيحة';return;}
+  var n=Math.round(v*1000),d=new Date(start+n*86400000);
+  cd.textContent='عدد الأيام: '+nf.format(n);
+  var f=fmtDate(d,true);cdt.textContent=f.wd+' '+f.dm;
+  cn.textContent='التاريخ الميلادي المقابل لـ '+v+' مليون سنة في الماضي';
+}
+mi.addEventListener('input',convert);convert();
 
-  /* live clock: analog + digital, normal direction */
-  var hh=document.getElementById('hh'),hm=document.getElementById('hm'),
-      hs=document.getElementById('hs'),dig=document.getElementById('dig'),
-      dwd=document.getElementById('dwd'),ddm=document.getElementById('ddm'),
-      dtr=document.getElementById('dtr'),cnt=document.getElementById('cnt');
-  function two(x){return String(x).padStart(2,'0');}
-  function tick(){
-    var t=new Date(),h=t.getHours(),m=t.getMinutes(),s=t.getSeconds();
-    hh.setAttribute('transform','rotate('+((h%12)*30+m*0.5)+' 100 100)');
-    hm.setAttribute('transform','rotate('+(m*6+s*0.1)+' 100 100)');
-    hs.setAttribute('transform','rotate('+(s*6)+' 100 100)');
-    dig.textContent=two(h)+':'+two(m)+':'+two(s);
-    var fd=fmtDate(t,false);dwd.textContent=fd.wd;ddm.textContent=fd.dm;
-    var nd=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000);
-    dtr.textContent='تقويم السفر إلى الماضي: '+(nd/1000).toFixed(3)+' مليون سنة في الماضي';
-  }
-  tick();
-  setInterval(tick,1000);
-  function counter(){
-    var t=new Date(),
-        n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000),
-        f=(t.getHours()*3600+t.getMinutes()*60+t.getSeconds()+t.getMilliseconds()/1000)/86400;
-    cnt.textContent=((n+f)/1000).toFixed(8);
-  }
-  counter();
-  setInterval(counter,100);
+var hh=document.getElementById('hh'),hm=document.getElementById('hm'),hs=document.getElementById('hs'),dig=document.getElementById('dig'),dwd=document.getElementById('dwd'),ddm=document.getElementById('ddm'),dtr=document.getElementById('dtr'),cnt=document.getElementById('cnt');
+function tick(){
+  var t=new Date(),h=t.getHours(),m=t.getMinutes(),s=t.getSeconds();
+  hh.setAttribute('transform','rotate('+((h%12)*30+m*0.5)+' 100 100)');
+  hm.setAttribute('transform','rotate('+(m*6+s*0.1)+' 100 100)');
+  hs.setAttribute('transform','rotate('+(s*6)+' 100 100)');
+  dig.textContent=two(h)+':'+two(m)+':'+two(s);
+  var fd=fmtDate(t,false);dwd.textContent=fd.wd;ddm.textContent=fd.dm;
+  var nd=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000);
+  dtr.textContent='تقويم السفر إلى الماضي: '+(nd/1000).toFixed(3)+' مليون سنة في الماضي';
+}
+tick();setInterval(tick,1000);
+function counter(){
+  var t=new Date(),n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000),f=(t.getHours()*3600+t.getMinutes()*60+t.getSeconds()+t.getMilliseconds()/1000)/86400;
+  cnt.textContent=((n+f)/1000).toFixed(8);
+}
+counter();setInterval(counter,100);
 })();
 </script>
 </body>
