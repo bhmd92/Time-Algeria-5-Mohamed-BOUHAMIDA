@@ -111,10 +111,6 @@ blockquote{
 .links .t{display:block;font-weight:600;transition:color .2s}
 .links a:hover .t,.links a:focus-visible .t{color:var(--gold)}
 .links .u{display:block;direction:ltr;text-align:right;color:var(--muted);font-size:.85rem;line-height:1.7;overflow-wrap:anywhere}
-.bar{display:flex;padding-top:1rem}
-.bar select{font:inherit;font-size:.9rem;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:.5rem;padding:.3rem .6rem}
-.bar select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-[dir="ltr"] .links .u{text-align:left}
 footer{text-align:center;padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:safe center;gap:.4rem;overflow-x:auto;padding:.6rem 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
@@ -128,6 +124,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .page>section:first-child{border-top:0}
 section.page{padding-top:2.6rem}
 .nav a.on{border-color:var(--gold);color:var(--gold);font-weight:600}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1.4rem 0 .4rem;border-top:1px solid var(--line)}
+.pager .pn{flex:1;text-align:center;color:var(--muted);font-size:.98rem;line-height:1.6;font-variant-numeric:tabular-nums}
+.pager a{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.9rem;height:2.9rem;border:1px solid var(--gold-soft);border-radius:50%;background:var(--surface);color:var(--gold);text-decoration:none;transition:background .2s,color .2s}
+.pager a:hover,.pager a:focus-visible{background:var(--gold);color:var(--bg);outline:none}
+.pager a:focus-visible{box-shadow:0 0 0 3px var(--glow),0 0 0 2px var(--gold)}
+.pager a[aria-disabled="true"]{opacity:.3;pointer-events:none}
+.pager svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pager .pv svg{transform:scaleX(-1)}
+[dir="rtl"] .pager .pv svg{transform:none}
+[dir="rtl"] .pager .nx svg{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -249,12 +255,18 @@ section.page{padding-top:2.6rem}
   </div>
 </section>
 
+<div class="pager" id="pager">
+  <a class="pv" id="pgprev" href="#home" aria-label="السابق" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <span class="pn" id="pgnum" aria-live="polite">الصفحة 1 من 7</span>
+  <a class="nx" id="pgnext" href="#short" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</div>
+
 <footer id="ft">نظرية استدارة الزمان 10 ماي 2010</footer>
 </main>
 
 <script>
 (function(){
-  var LANG='ar',LOC={en:'en',fr:'fr',es:'es',de:'de',zh:'zh-CN',hi:'hi-IN-u-nu-latn',ru:'ru',ja:'ja',it:'it',sv:'sv',tr:'tr',pt:'pt',fa:'fa-IR-u-ca-gregory-nu-latn',ur:'ur-PK-u-nu-latn'},T={
+  var LANG='ar',LOC={},T={
 ar:{ud:"عدد الأيام:",uy:"سنة",um:"مليون سنة في الماضي",er:"قيمة غير صحيحة",tv:"تقويم السفر إلى الماضي:"}};
   function tx(k){return (T[LANG]&&T[LANG][k])||T.ar[k]||'';}
   var g=document.getElementById('ticks'),s='';
@@ -346,7 +358,20 @@ ar:{ud:"عدد الأيام:",uy:"سنة",um:"مليون سنة في الماض�
 (function(){
   var PAGES=['home','short','calc','long','effects','links','author'],
       H={ar:"الرئيسية"},
-      links=document.querySelectorAll('.nav a');
+      PG={ar:["الصفحة {n} من {t}","السابق","التالي"]},
+      cur=0,
+      pvEl=document.getElementById('pgprev'),nxEl=document.getElementById('pgnext'),pnEl=document.getElementById('pgnum');
+  function setPager(){
+    var d=PG[document.documentElement.lang]||PG.ar,t=PAGES.length;
+    pnEl.textContent=d[0].replace('{n}',cur+1).replace('{t}',t);
+    pvEl.setAttribute('aria-label',d[1]);nxEl.setAttribute('aria-label',d[2]);
+    function set(a,i){
+      if(i<0||i>=t){a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');a.setAttribute('href','#'+PAGES[cur]);}
+      else{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');a.setAttribute('href','#'+PAGES[i]);}
+    }
+    set(pvEl,cur-1);set(nxEl,cur+1);
+  }
+  var links=document.querySelectorAll('.nav a');
   function setHome(){var e=document.getElementById('nvh');if(e)e.textContent=H[document.documentElement.lang]||H.ar;}
   function route(first){
     var h=decodeURIComponent((location.hash||'').slice(1));
@@ -358,10 +383,12 @@ ar:{ud:"عدد الأيام:",uy:"سنة",um:"مليون سنة في الماض�
       if(on){a.setAttribute('aria-current','page');if(!first&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'});}
       else a.removeAttribute('aria-current');
     });
+    cur=PAGES.indexOf(h);setPager();
     if(!first)window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',function(){route(false);});
   new MutationObserver(setHome).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(setPager).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   setHome();route(true);
 })();
 </script>
