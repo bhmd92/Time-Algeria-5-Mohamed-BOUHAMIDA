@@ -141,6 +141,17 @@ section.page{padding-top:2.6rem}
 .hjbtn:focus-visible{box-shadow:0 0 0 3px var(--glow)}
 .links.plain a:hover .u,.links.plain a:focus-visible .u{color:var(--gold)}
 .links.plain .u{color:var(--text);font-size:.92rem;padding:.1rem 0;transition:color .2s}
+.clockrow{width:min(62rem,96vw);margin-inline:calc((100% - min(62rem,96vw))/2);gap:1.5rem 2.2rem}
+.counterbox .cline{line-height:1.4}
+.counterbox .cline .cv{display:block;white-space:nowrap;font-size:clamp(1.4rem,4.6vw,1.9rem);line-height:1.4}
+.counterbox .cline .cu{display:block;margin:.1rem 0 0;font-size:.95rem;line-height:1.5}
+/* experiment: green live counter, red digital clock */
+:root{--cgreen:#16803a;--cred:#c62828}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cgreen:#4ade80;--cred:#ff6b6b}}
+:root[data-theme="dark"]{--cgreen:#4ade80;--cred:#ff6b6b}
+.counterbox .cv,.counterbox .cline .cv{color:var(--cgreen)}
+.digital{color:var(--cred)}
+.author h2{color:var(--cgreen)}
 </style>
 </head>
 <body>
@@ -164,7 +175,7 @@ section.page{padding-top:2.6rem}
   </svg>
   <div class="digital" id="dig" role="timer" aria-label="الوقت الحالي">00:00:00</div>
   </div>
-  <div class="counterbox"><span class="cl" data-i="cl">العداد اللحظي بملايين السنين</span><span class="cv" id="cnt">0.00000000</span><span class="cu" data-i="um">مليون سنة في الماضي</span></div>
+  <div class="counterbox"><span class="cl" data-i="cl">العداد اللحظي</span><div class="cline"><span class="cv" id="cnt">0.00</span> <span class="cu" data-i="cy">سنة في الماضي</span></div></div>
   </div>
   <h1 data-i="title">نظرية استدارة الزمان</h1>
   <p class="date" id="d0">10 ماي 2010</p>
@@ -279,7 +290,7 @@ section.page{padding-top:2.6rem}
 <script>
 (function(){
   var LANG='ar',LOC={},T={
-ar:{ud:"عدد الأيام:",uy:"سنة",um:"مليون سنة في الماضي",er:"قيمة غير صحيحة",tv:"تقويم السفر إلى الماضي:"}};
+ar:{ud:"عدد الأيام:",uy:"سنة",cy:"سنة في الماضي",um:"مليون سنة في الماضي",er:"قيمة غير صحيحة",tv:"تقويم السفر إلى الماضي:"}};
   function tx(k){return (T[LANG]&&T[LANG][k])||T.ar[k]||'';}
   var g=document.getElementById('ticks'),s='';
   for(var i=0;i<60;i++){
@@ -383,7 +394,7 @@ ar:{ud:"عدد الأيام:",uy:"سنة",um:"مليون سنة في الماض�
     var t=new Date(),
         n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000),
         f=(t.getHours()*3600+t.getMinutes()*60+t.getSeconds()+t.getMilliseconds()/1000)/86400;
-    cnt.textContent=((n+f)/1000).toFixed(8);
+    var y=((n+f)*1000).toFixed(2).split('.'),ip=y[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0');cnt.textContent=ip+'.'+y[1];
   }
   counter();
   setInterval(counter,100);
